@@ -16,7 +16,6 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      # Usa Node.js 24 LTS conforme exigido pelo Capacitor v9
       - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
@@ -31,10 +30,10 @@ jobs:
           npx cap sync
           npx cap add android
 
-      - name: Update Gradle Wrapper to 8.7
+      - name: Update Gradle Wrapper to 9.6
         run: |
           cd android
-          ./gradlew wrapper --gradle-version=8.7
+          ./gradlew wrapper --gradle-version=9.6
 
       - name: Generate APK
         run: |
