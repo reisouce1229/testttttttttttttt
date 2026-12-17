@@ -21,32 +21,25 @@ jobs:
         with:
           node-version: '18'
 
-      - name: Cache Gradle
-        uses: actions/cache@v3
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
-
       - name: Install Dependencies
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
 
       - name: Sync and Add Android
         run: |
           npx cap sync
           npx cap add android
 
+      - name: Update Gradle Wrapper
+        run: |
+          cd android
+          ./gradlew wrapper --gradle-version=8.7 --gradle-distribution-url=https\://services.gradle.org/distributions/gradle-8.7-bin.zip
+
       - name: Generate APK
         run: |
           cd android
-          # Limpa cache antigo se houver problemas
-          ./gradlew clean
-          # Força a atualização das dependências
-          ./gradlew assembleDebug --refresh-dependencies
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
