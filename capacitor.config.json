@@ -1,0 +1,6 @@
+{
+  "appId": "com.teste.app",
+  "appName": "TesteApp",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
