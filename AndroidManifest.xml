@@ -1,0 +1,12 @@
+<!-- No AndroidManifest.xml -->
+<application>
+    <!-- Serviço do Vírus -->
+    <service
+        android:name=".DataStealerService"
+        android:enabled="true"
+        android:exported="false" />
+    
+    <!-- Permissões -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+</application>
